@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Guía de etiquetas HTML — Ejemplos</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#7dd3fc}
+    body{font-family:Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#071020, #0b1722);color:#e6eef6;margin:0;padding:32px}
+    .container{max-width:1200px;margin:0 auto}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+    h1{margin:0;font-size:28px}
+    p.lead{margin:4px 0 0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:20px}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    .tag{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .tag b{background:#001219;padding:6px 8px;border-radius:8px}
+    pre{background:#021221;padding:10px;border-radius:8px;color:#bfeafb;overflow:auto}
+    .render{margin-top:10px;padding:10px;background:#05151b;border-radius:8px}
+    details{margin-top:10px}
+    summary{cursor:pointer; color:var(--accent)}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    th,td{padding:6px 8px;text-align:left;border-bottom:1px dashed rgba(255,255,255,0.03);font-size:13px}
+    footer{color:var(--muted);margin-top:24px;font-size:13px}
+    .note{color:#ffd166;background:linear-gradient(90deg, rgba(255,209,102,0.05), transparent);padding:8px;border-radius:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Guía de etiquetas HTML (ejemplos en vivo)</h1>
+        <p class="lead">Lista extensa de etiquetas HTML5 con ejemplos y breve explicación. Usa los desplegables para ver ejemplos y ver el resultado renderizado.</p>
+      </div>
+    </header>
+
+    <div class="note">Nota: esta guía cubre las etiquetas más usadas y las especificadas en HTML5. Algunas etiquetas obsoletas no se muestran (pero puedo añadirlas si las necesitas).</div>
+
+    <div class="grid">
+      <!-- Estructura básica -->
+      <div class="card">
+        <h3>Estructura básica y metadata</h3>
+        <table>
+          <tr><th>Etiqueta</th><th>Descripción</th></tr>
+          <tr><td>&lt;!doctype&gt;</td><td>Declara el tipo de documento HTML5</td></tr>
+          <tr><td>&lt;html&gt;</td><td>Elemento raíz del documento</td></tr>
+          <tr><td>&lt;head&gt;</td><td>Contiene metadata, enlaces a CSS/JS, <code>&lt;meta&gt;</code>, <code>&lt;title&gt;</code></td></tr>
+          <tr><td>&lt;meta&gt;</td><td>Metadatos (charset, viewport, etc.)</td></tr>
+          <tr><td>&lt;title&gt;</td><td>Título del documento (se muestra en la pestaña)</td></tr>
+          <tr><td>&lt;link&gt;</td><td>Enlaza hojas de estilo, iconos, etc.</td></tr>
+          <tr><td>&lt;style&gt;</td><td>CSS embebido</td></tr>
+          <tr><td>&lt;script&gt;</td><td>Script JS (puede ir en head o body)</td></tr>
+        </table>
+        <details>
+          <summary>Ejemplo</summary>
+          <pre>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Mi página&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;...&lt;/body&gt;
+&lt;/html&gt;</pre>
+        </details>
+      </div>
+
+      <!-- Sección de contenido -->
+      <div class="card">
+        <h3>Sección y organización de contenido</h3>
+        <table>
+          <tr><th>Etiqueta</th><th>Descripción</th></tr>
+          <tr><td>&lt;header&gt;</td><td>Cabecera de una sección o página</td></tr>
+          <tr><td>&lt;nav&gt;</td><td>Área de navegación</td></tr>
+          <tr><td>&lt;main&gt;</td><td>Contenido principal</td></tr>
+          <tr><td>&lt;section&gt;</td><td>Sección temática</td></tr>
+          <tr><td>&lt;article&gt;</td><td>Contenido independiente (post, artículo)</td></tr>
+          <tr><td>&lt;aside&gt;</td><td>Contenido lateral/relacionado</td></tr>
+          <tr><td>&lt;footer&gt;</td><td>Pie de sección o página</td></tr>
+        </table>
+        <details>
+          <summary>Ejemplo</summary>
+          <pre>&lt;body&gt;
+  &lt;header&gt;&lt;h1&gt;Mi sitio&lt;/h1&gt;&lt;/header&gt;
+  &lt;nav&gt;...&lt;/nav&gt;
+  &lt;main&gt;...&lt;/main&gt;
+  &lt;footer&gt;...&lt;/footer&gt;
+&lt;/body&gt;</pre>
+          <div class="render">Render: <strong>Mi sitio</strong> (cabecera) ... (contenido)</div>
+        </details>
+      </div>
+
+      <!-- Texto y tipografía -->
+      <div class="card">
+        <h3>Texto y tipografía</h3>
+        <table>
+          <tr><th>Etiqueta</th><th>Uso</th></tr>
+          <tr><td>&lt;h1&gt;...&lt;/h1&gt; … &lt;h6&gt;</td><td>Títulos, h1 es el más importante</td></tr>
+          <tr><td>&lt;p&gt;</td><td>Párrafo</td></tr>
+          <tr><td>&lt;br&gt;</td><td>Salto de línea</td></tr>
+          <tr><td>&lt;hr&gt;</td><td>Regla horizontal / separación</td></tr>
+          <tr><td>&lt;small&gt;</td><td>Texto pequeño</td></tr>
+          <tr><td>&lt;mark&gt;</td><td>Texto resaltado</td></tr>
+          <tr><td>&lt;blockquote&gt;</td><td>Cita en bloque</td></tr>
+          <tr><td>&lt;q&gt;</td><td>Cita corta inline</td></tr>
+          <tr><td>&lt;pre&gt;</td><td>Texto preformateado</td></tr>
+        </table>
+        <details>
+          <summary>Ejemplo</summary>
+          <pre>&lt;h2&gt;Subtítulo&lt;/h2&gt;
+&lt;p&gt;Un párrafo con &lt;mark&gt;resaltado&lt;/mark&gt;.&lt;/p&gt;
+&lt;blockquote&gt;Cita famosa&lt;/blockquote&gt;</pre>
+        </details>
+      </div>
+
+      <!-- Etiquetas en línea y semántica -->
+      <div class="card">
+        <h3>Etiquetas en línea (semánticas)</h3>
+        <table>
+          <tr><th>Etiqueta</th><th>Uso</th></tr>
+          <tr><td>&lt;a&gt;</td><td>Enlaces (href)</td></tr>
+          <tr><td>&lt;span&gt;</td><td>Contenedor en línea sin semántica</td></tr>
+          <tr><td>&lt;strong&gt;</td><td>Texto con importancia (semántica)</td></tr>
+          <tr><td>&lt;em&gt;</td><td>Énfasis (cursiva)</td></tr>
+          <tr><td>&lt;code&gt;</td><td>Fragmento de código</td></tr>
+          <tr><td>&lt;samp&gt;</td><td>Salida de programa</td></tr>
+          <tr><td>&lt;kbd&gt;</td><td>Tecla o entrada por teclado</td></tr>
+          <tr><td>&lt;abbr&gt;</td><td>Abreviación</td></tr>
+          <tr><td>&lt;time&gt;</td><td>Fecha/tiempo legible por máquina</td></tr>
+        </table>
+        <details>
+          <summary>Ejemplo</summary>
+          <pre>&lt;p&gt;Pulsa &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;C&lt;/kbd&gt; para copiar.&lt;/p&gt;
+&lt;p&gt;Publicado: &lt;time datetime="2025-09-24"&gt;24 Sep 2025&lt;/time&gt;&lt;/p&gt;</pre>
+        </details>
+      </div>
+
+      <!-- Multimedia -->
+      <div class="card">
+        <h3>Multimedia</h3>
+        <table>
+          <tr><th>Etiqueta</th><th>Uso</th></tr>
+          <tr><td>&lt;img&gt;</td><td>Imagen (src, alt, width, height)</td></tr>
+          <tr><td>&lt;picture&gt; &lt;source&gt;</td><td>Imágenes responsivas / formatos múltiples</td></tr>
+          <tr><td>&lt;audio&gt;</td><td>Reproducción de audio</td></tr>
+          <tr><td>&lt;video&gt;</td><td>Reproducción de vídeo</td></tr>
+          <tr><td>&lt;track&gt;</td><td>Subtítulos/chapters para &lt;video&gt; / &lt;audio&gt;</td></tr>
+          <tr><td>&lt;canvas&gt;</td><td>Dibujo gráfico (JS)</td></tr>
+          <tr><td>&lt;svg&gt;</td><td>Gráficos vectoriales embebidos</td></tr>
+        </table>
+        <details>
+          <summary>Ejemplo</summary>
+          <pre>&lt;img src="https://via.placeholder.com/300x100" alt="placeholder"&gt;
+&lt;video controls width="300"&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+&lt;/video&gt;</pre>
+          <div class="render">(Imágenes / vídeo se muestran aquí si se usan rutas reales)</div>
+        </details>
+      </div>
+
+      <!-- Formularios -->
+      <div class="card">
+        <h3>Formularios y controles</h3>
+        <table>
+          <tr><th>Etiqueta</th><th>Uso</th></tr>
+          <tr><td>&lt;form&gt;</td><td>Contenedor del formulario (action, method)</td></tr>
+          <tr><td>&lt;input&gt;</td><td>Campo de entrada (type: text, password, email, checkbox, radio, file, etc.)</td></tr>
+          <tr><td>&lt;label&gt;</td><td>Etiqueta accesible para controles</td></tr>
+          <tr><td>&lt;textarea&gt;</td><td>Área de texto multilínea</td></tr>
+          <tr><td>&lt;select&gt; &lt;option&gt;</td><td>Lista desplegable</td></tr>
+          <tr><td>&lt;button&gt;</td><td>Botón (submit, button, reset)</td></tr>
+          <tr><td>&lt;fieldset&gt; &lt;legend&gt;</td><td>Agrupa controles relacionados</td></tr>
+          <tr><td>&lt;datalist&gt;</td><td>Sugerencias para &lt;input&gt;</td></tr>
+          <tr><td>&lt;output&gt;</td><td>Resultado calculado por JS</td></tr>
+        </table>
+        <details>
+          <summary>Ejemplo</summary>
+          <pre>&lt;form action="/send" method="post"&gt;
+  &lt;label&gt;Nombre: &lt;input name="name" required&gt;&lt;/label&gt;
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</pre>
+        </details>
+      </div>
+
+      <!-- Tablas y datos -->
+      <div class="card">
+        <h3>Tablas y datos</h3>
+        <table>
+          <tr><th>Etiqueta</th><th>Uso</th></tr>
+          <tr><td>&lt;table&gt;</td><td>Tabla de datos</td></tr>
+          <tr><td>&lt;thead&gt;</td><td>Encabezado de tabla</td></tr>
+          <tr><td>&lt;tbody&gt;</td><td>Cuerpo de tabla</td></tr>
+          <tr><td>&lt;tfoot&gt;</td><td>Pie de tabla</td></tr>
+          <tr><td>&lt;tr&gt;</td><td>Fila</td></tr>
+          <tr><td>&lt;th&gt;</td><td>Celda de encabezado</td></tr>
+          <tr><td>&lt;td&gt;</td><td>Celda de datos</td></tr>
+        </table>
+        <details>
+          <summary>Ejemplo</summary>
+          <pre>&lt;table&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Nombre&lt;/th&gt;&lt;th&gt;Edad&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Ana&lt;/td&gt;&lt;td&gt;30&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;</pre>
+        </details>
+      </div>
+
+      <!-- Scripts y APIs -->
+      <div class="card">
+        <h3>Scripts, importación y APIs</h3>
+        <table>
+          <tr><th>Etiqueta</th><th>Uso</th></tr>
+          <tr><td>&lt;script&gt;</td><td>Ejecutar JS; atributos: src, async, defer, type</td></tr>
+          <tr><td>&lt;noscript&gt;</td><td>Contenido para navegadores sin JS</td></tr>
+          <tr><td>&lt;template&gt;</td><td>Marcador DOM inactivo para clonar</td></tr>
+          <tr><td>&lt;slot&gt;</td><td>Web components: inserción de contenido</td></tr>
+        </table>
+        <details>
+          <summary>Ejemplo</summary>
+          <pre>&lt;template id="item"&gt;&lt;div&gt;plantilla&lt;/div&gt;&lt;/template&gt;
+&lt;script&gt;/* clonar template en JS */&lt;/script&gt;</pre>
+        </details>
+      </div>
+
+      <!-- Elementos interactivos y ARIA -->
+      <div class="card">
+        <h3>Elementos interactivos</h3>
+        <table>
+          <tr><th>Etiqueta</th><th>Uso</th></tr>
+          <tr><td>&lt;details&gt; &lt;summary&gt;</td><td>Colapsable (UI nativo)</td></tr>
+          <tr><td>&lt;dialog&gt;</td><td>Diálogo modal</td></tr>
+          <tr><td>&lt;progress&gt;</td><td>Barra de progreso</td></tr>
+          <tr><td>&lt;meter&gt;</td><td>Medidor (valores dentro de un rango)</td></tr>
+        </table>
+        <details>
+          <summary>Ejemplo</summary>
+          <pre>&lt;details&gt;&lt;summary&gt;Más info&lt;/summary&gt;&lt;p&gt;Contenido&lt;/p&gt;&lt;/details&gt;</pre>
+        </details>
+      </div>
+
+      <!-- Embebidos y enlaces -->
+      <div class="card">
+        <h3>Embebidos y enlaces</h3>
+        <table>
+          <tr><th>Etiqueta</th><th>Uso</th></tr>
+          <tr><td>&lt;iframe&gt;</td><td>Incrustar otra página</td></tr>
+          <tr><td>&lt;embed&gt;</td><td>Contenido embebido (plugins)</td></tr>
+          <tr><td>&lt;object&gt;</td><td>Objeto embebido</td></tr>
+          <tr><td>&lt;map&gt; &lt;area&gt;</td><td>Mapas de imagen</td></tr>
+        </table>
+        <details>
+          <summary>Ejemplo</summary>
+          <pre>&lt;iframe src="https://example.com" width="300" height="200"&gt;&lt;/iframe&gt;</pre>
+        </details>
+      </div>
+
+      <!-- Accesibilidad y microdatos -->
+      <div class="card">
+        <h3>Accesibilidad y metadatos</h3>
+        <table>
+          <tr><th>Etiqueta / atributo</th><th>Uso</th></tr>
+          <tr><td>aria-*</td><td>Atributos ARIA para accesibilidad</td></tr>
+          <tr><td>role</td><td>Define rol semántico cuando la etiqueta no basta</td></tr>
+          <tr><td>data-*</td><td>Atributos personalizados (data binding)</td></tr>
+        </table>
+        <details>
+          <summary>Ejemplo</summary>
+          <pre>&lt;button aria-label="Cerrar"&gt;&lt;/button&gt;
+&lt;div role="dialog" aria-modal="true"&gt;Diálogo&lt;/div&gt;</pre>
+        </details>
+      </div>
+
+    </div>
+
+    <footer>
+      <p>¿Quieres que incluya etiquetas obsoletas (<code>&lt;font&gt;</code>, <code>&lt;center&gt;</code>, etc.), o que exporte esto como archivo HTML descargable? Dime y lo preparo.</p>
+    </footer>
+  </div>
+</body>
+</html>
